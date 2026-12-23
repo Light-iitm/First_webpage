@@ -1,0 +1,272 @@
+html, body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;     /* Covers the whole screen without stretching */
+  z-index: -1;           /* Sends it behind the header and product cards */
+  pointer-events: none;  /* Keeps all buttons/cards clickable */
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 20px;
+  color: white;
+}
+
+.header img {
+  width: 100px;
+  clip-path: circle(35%);
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: 50px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Middle Sale Video */
+.header-video {
+  flex: 1;
+  max-width: 450px;
+  height: 80px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.header-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.search-form {
+  position: relative; /* Anchors the dropdown video right below this form */
+  display: flex;
+  max-width: 300px;
+  width: 100%;
+  flex-shrink: 0;
+  border-radius: 25px;
+  border: 2px solid blue;
+}
+
+.search-form:focus-within {
+  box-shadow: 0px 0px 0px 3px rgb(0, 0, 255);
+}
+
+.search-input {
+  border: none;
+  border-radius: 25px 0px 0px 25px;
+  padding: 10px 16px;
+  cursor: pointer;
+  flex: 1;
+  outline: none;
+  background-color: aliceblue;
+}
+
+.search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: none;
+  border-top-right-radius: 25px;
+  border-bottom-right-radius: 25px;
+  background-color: black;
+  color: white;
+  cursor: pointer;
+}
+
+.search-button:hover {
+  background-color: aliceblue;
+  color: black;
+}
+
+/* Video overlay positioned right under the search bar */
+/* Video overlay positioned right under the search bar */
+.video-overlay {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: 300px;
+  height: 170px;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Stack both videos directly on top of each other */
+.video-overlay video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.25s ease;
+}
+
+/* Default state: show idle video, hide typing video */
+.video-overlay .video-idle {
+  opacity: 1;
+}
+
+.video-overlay .video-typing {
+  opacity: 0;
+}
+
+/* Show the overlay box when hovering OR clicking into the search bar */
+.search-form:hover .video-overlay,
+.search-form:focus-within .video-overlay {
+  opacity: 1;
+}
+
+/* As soon as you type 1+ character, swap the videos */
+.search-input:valid ~ .video-overlay .video-idle {
+  opacity: 0;
+}
+
+.search-input:valid ~ .video-overlay .video-typing {
+  opacity: 1;
+}
+
+
+
+/* 4-Column Responsive Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 16px;
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* Product Card */
+.product-card {
+  background: #ffffff;
+  border-radius: 8px;
+  border: 5px solid #9411abad;
+  padding: 20px;
+  cursor: pointer;
+}
+
+/* Image Container */
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  background: #f5f5f5;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Top-left Badge */
+.badge-top {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background-color: #d33131;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+/* Bottom-left Rating Badge */
+.rating-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #212121;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 6px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+/* Single-line Truncated Title */
+.product-title {
+  font-size: 13px;
+  color: #333333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+/* Price Row */
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.old-price {
+  font-size: 12px;
+  color: #878787;
+  text-decoration: line-through;
+}
+
+.new-price {
+  font-size: 14px;
+  font-weight: bold;
+  color: #212121;
+}
+
+/* Red Price Pill */
+.price-pill {
+  background-color: #d33131;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Bank Offer Text */
+.offer-text {
+  font-size: 12px;
+  color: #1f5fb8;
+  font-weight: 500;
+}
+
+/* Responsive: switch to 2 columns on smaller screens/phones */
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+}

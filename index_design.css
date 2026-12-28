@@ -94,11 +94,14 @@ html, body {
 }
 
 .search-button:hover {
+
   background-color: #FFB347;
   color: #080F1F;
+
 }
 
 .video-overlay {
+
   position: absolute;
   top: 100%;
   right: 0;
@@ -111,6 +114,7 @@ html, body {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
+  
 }
 
 .video-overlay video {

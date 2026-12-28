@@ -70,10 +70,6 @@ const products = [
         rating: "",
         message: "Only 2 left in stock",
         messageclass: "stock-text"
-    },
-    {
-        id: 7,
-        name: "None"
     }
 ];
 

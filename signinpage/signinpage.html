@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html>
-<!DOCTYPE html>
 <html lang="en">
     
     <head>
-        <title>
+        <title >
             Sign In | Page
         </title>
     
     <link rel="stylesheet" href="signinpage.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 
     </head>
 
@@ -20,7 +21,37 @@
         </div>
 
 
-    <h1 class="signup-title"> SignUp Page</h1>
+    <h1 class="signup-title"> SignIn Page</h1>  
+
+    <div class="signup-box">
+    <form id="signinform-box" >
+
+        <div class="form-row">
+                <label for="email">Email Address:</label>
+                <input type="email" name="emailid" id="email" placeholder="Enter Your Email Address" required>
+        </div>
+        <div class="form-row">
+            <label for="password">Enter your password:</label>
+            <input type="password" name="Password" id="password" placeholder="Enter your password" required>
+       </div>
+       
+       <div class="submit">
+            <button id="submit" type="submit" > SignIn    </button>
+       </div>
+
+
+    </form>
+    <p>
+    Don't have an account?
+    <a href="../signuppage/signuppage.html">
+        Sign Up
+    </a>
+</p>
+        </div>
+
+
+        <script src="signinpage.js"> </script>
+    </body>
     
 
 </html>

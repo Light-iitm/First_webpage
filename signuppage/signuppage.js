@@ -1,10 +1,11 @@
 
 function welUser(username, username2) {
     alert("Welcome user: " + username + " " + username2);
+    window.location.assign("../signinpage/signinpage.html");
 }
 
 
-
+    
 var form = document.getElementById("signupform");
 
 const SUBMIT = document.getElementById("submit");
@@ -68,7 +69,8 @@ function storevalues() {
         firstname: document.getElementById("fname").value,
         lastname: document.getElementById("lname").value,
         email: document.getElementById("email").value,
-        mobile: document.getElementById("mobile").value
+        mobile: document.getElementById("mobile").value,
+        Password: document.getElementById("pwd").value
     };
 
     var saved = localStorage.getItem("users");
@@ -128,6 +130,19 @@ form.addEventListener("submit", (e) => {
 
     let errors = [];
 
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+const email = document.getElementById("email")
+    .value.trim().toLowerCase();
+
+const existingUser = users.find((user) => {
+    return user.email.trim().toLowerCase() === email;
+});
+
+if (existingUser) {
+    errors.push("• Email already registered");
+}
+
 
 
     validatepassword(password, cpassword, errors);
@@ -142,6 +157,8 @@ form.addEventListener("submit", (e) => {
 
         SUBMIT.style.margin = "30px auto 0";
 
+        storevalues();
+
         welUser(
     document.getElementById("fname").value,
     document.getElementById("lname").value
@@ -151,7 +168,7 @@ form.addEventListener("submit", (e) => {
 
         mobileInput.value = prefix;
 
-console.log(JSON.parse(localStorage.getItem("firstnames")));
+console.log(JSON.parse(localStorage.getItem("users")));
     }
 
     else {
@@ -165,4 +182,3 @@ console.log(JSON.parse(localStorage.getItem("firstnames")));
     }
 
 });
-

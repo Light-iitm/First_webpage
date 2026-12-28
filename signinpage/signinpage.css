@@ -25,6 +25,10 @@ body {
   background-color: #1a1a2e;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
+.signup-title{
+  justify-content: space-around;
+  padding-bottom: 20px;
+}
 
 .header img {
   width: 90px;
@@ -36,4 +40,86 @@ body {
   font-size: 42px;
   margin: 0;
   flex-shrink: 0;
+}
+.signup-box {
+  background-color: #1e1e2e;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 36px 40px;
+  width: fit-content;
+  font-size: 20px;
+  margin: 0 auto 40px;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+#signinform-box{
+
+  justify-content: space-between;
+  background-color: #1e1e2e;
+}
+
+.form-row{
+  display: grid;
+  grid-template-columns: 240px 260px;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+label{
+  display: inline-block;
+  
+}
+input{
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  height: 50px;
+  padding: 10px 15px;
+  background-color: #2a2a40;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 10px;  
+
+}
+#Flipazon {
+    cursor: pointer;
+}
+
+a {
+    color: rgb(145, 255, 0);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+input:focus {
+
+  border-color:#a209bd ;
+  box-shadow: 0 0 12px 2px rgba( 160, 10, 190,0.7);
+}
+
+#submit{
+  display: block;
+  font-weight: bold;
+  align-items: center;
+  width: 100%;
+margin: 30px auto 0;
+  background-color: rgb(145, 255, 0);
+  cursor: pointer;
+  padding: 12px;
+  border: none;
+  border-radius: 10px ;
+  transition: transform 0.2s, opacity 0.3s;
+}
+
+#submit:hover{
+  opacity: 0.8;
+
+}
+#submit:active{
+  transform: scale(0.98);
 }

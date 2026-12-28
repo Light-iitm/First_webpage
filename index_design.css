@@ -320,6 +320,22 @@ html, body {
   font-weight: bold;
   color: #45E6A0;
 }
+.navbar a:last-child {
+  margin-left: auto;
+  margin-right: 20px;
+  background-color: #DC2626;
+  color: white;
+  border-radius: 8px;
+}
+
+.navbar a:last-child:hover {
+  background-color: #B91C1C;
+  color: white;
+}
+
+.navbar a:last-child::after {
+  display: none;
+}
 
 .price-pill {
   background-color: #CF1743;
@@ -351,6 +367,8 @@ html, body {
     padding: 12px;
     flex-wrap: wrap;
   }
+
+  
 
   .navbar a {
     min-width: 100px;

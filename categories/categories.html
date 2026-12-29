@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Categories | Flipazon</title>
+    <link rel="stylesheet" href="../index_design.css">
+    <link rel="stylesheet" href="categories.css">
+    
+</head>
+
+<body>
+
+<div class="header">
+
+    <img src="../img/Logo.png" alt="Logo">
+
+    <h1>Flipazon</h1>
+
+    <div class="header-video">
+      <video autoplay muted loop playsinline>
+        <source src="../Sale.mp4" type="video/mp4">
+      </video>
+    </div>
+      
+
+       <form class="search-form" role="search">
+      <input type="search" class="search-input" placeholder="Search products...." required>
+      <button type="submit" class="search-button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="7"></circle>
+          <line x1="21" y1="21" x2="17" y2="17"></line>
+        </svg>
+      </button>
+
+      <div class="video-overlay">
+        <video class="video-idle" autoplay muted loop playsinline>
+          <source src="../Where Are You Search GIF.mp4" type="video/mp4">
+        </video>
+
+        <video class="video-typing" autoplay muted loop playsinline>
+          <source src="../Eyes.mp4" type="video/mp4">
+        </video>
+      </div>
+    </form>
+  </div>
+    </div>  
+
+
+
+    <div class="navbar">
+        <a href="../index.html">Home</a>
+        <a href="../cart/cart.html">Cart</a>
+        <a href="categories.html" class="active">Categories</a>
+        <a href="../aboutus.html">About Us</a>
+    </div>
+
+    <h2 class="category-heading">Shop by Category</h2>
+
+    <div class="category-container" id="category-container">
+
+    </div>
+
+    <h3 id="selected-category">All Products</h3>
+
+    <div class="product-container" id="product-container">
+
+    </div>
+
+    <script src="../products.js"></script>
+    <script src="categories.js"></script>
+
+</body>
+</html>

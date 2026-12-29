@@ -1,0 +1,15 @@
+.navbar a:last-child {
+    margin-left: 0;
+    margin-right: 0;
+    background-color: transparent;
+    color: white;
+}
+
+.navbar a:last-child:hover {
+    background-color: transparent;
+    color: #DC9851;
+}
+
+.navbar a:last-child::after {
+    display: block;
+}

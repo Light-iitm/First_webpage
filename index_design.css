@@ -214,6 +214,32 @@ html, body {
   transform: scale(0.95);
 }
 
+.navbar a:last-child {
+  margin-left: 200px;
+  margin-right: 0px;
+  background-color: #DC2626;
+  color: white;
+  border-radius: 8px;
+}
+
+.navbar a:last-child:hover {
+  background-color: #B91C1C;
+  color: white;
+}
+
+.navbar a:last-child::after {
+  display: none;
+}
+
+.navbar a.active {
+    color: #FFB347;
+  background: linear-gradient(145deg, #FFB34720, #FF8C0010);
+  border-color: #FFB347;
+  transform: translateY(-4px) scale(1.05);
+  text-shadow: 0 0 10px #FFB34770;
+  box-shadow: 0 0 20px #FFB34735;
+}
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -324,22 +350,7 @@ html, body {
   font-weight: bold;
   color: #45E6A0;
 }
-.navbar a:last-child {
-  margin-left: 200px;
-  margin-right: 20px;
-  background-color: #DC2626;
-  color: white;
-  border-radius: 8px;
-}
 
-.navbar a:last-child:hover {
-  background-color: #B91C1C;
-  color: white;
-}
-
-.navbar a:last-child::after {
-  display: none;
-}
 
 .price-pill {
   background-color: #CF1743;

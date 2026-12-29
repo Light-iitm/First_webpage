@@ -14,6 +14,17 @@ const resetPrice = document.querySelector("#reset-price");
 let minimumPrice = 0;
 let maximumPrice = Infinity;
 
+const filterButton = document.querySelector("#filter-button");
+const filterPanel = document.querySelector("#filter-panel");
+const closeFilter = document.querySelector("#close-filter");
+const filterDropdown = document.querySelector(".filter-dropdown");
+const filterCount = document.querySelector("#filter-count");
+
+const searchInput = document.querySelector(".search-input");
+const searchForm = document.querySelector(".search-form");
+
+let searchText = "";
+
 
 categories.forEach(category => {
 
@@ -61,15 +72,37 @@ function displayproducts(productlists) {
 
     });
 
+    productlists = productlists.filter(product => {
+
+        return product.name.toLowerCase().includes(searchText) ||
+               product.category.toLowerCase().includes(searchText) ||
+               product.description.toLowerCase().includes(searchText);
+
+    });
+
     if (productlists.length === 0) {
 
-        productContainer.innerHTML = `
+        if (searchText !== "") {
 
-            <p class="no-products">
-                No products found in this price range.
-            </p>
+            productContainer.innerHTML = `
 
-        `;
+                <p class="no-products">
+                    No products found matching your search.
+                </p>
+
+            `;
+
+        } else {
+
+            productContainer.innerHTML = `
+
+                <p class="no-products">
+                    No products found in this price range.
+                </p>
+
+            `;
+
+        }
 
         return;
 
@@ -130,6 +163,12 @@ function displayproducts(productlists) {
             </p>
 
         `;
+
+        productcard.addEventListener("click", function () {
+
+            openProductPopup(product);
+
+        });
 
         productContainer.appendChild(productcard);
 
@@ -220,6 +259,76 @@ sortproducts.addEventListener("change", function () {
 displayproducts(products);
 
 
+function openFilterPanel() {
+
+    filterPanel.hidden = false;
+
+    filterButton.classList.add("active");
+
+    filterButton.setAttribute("aria-expanded", "true");
+
+}
+
+
+function closeFilterPanel() {
+
+    filterPanel.hidden = true;
+
+    filterButton.classList.remove("active");
+
+    filterButton.setAttribute("aria-expanded", "false");
+
+}
+
+
+filterButton.addEventListener("click", function () {
+
+    if (filterPanel.hidden) {
+
+        openFilterPanel();
+
+    } else {
+
+        closeFilterPanel();
+
+    }
+
+});
+
+
+closeFilter.addEventListener("click", function () {
+
+    closeFilterPanel();
+
+    filterButton.focus();
+
+});
+
+
+document.addEventListener("click", function (event) {
+
+    if (!filterDropdown.contains(event.target)) {
+
+        closeFilterPanel();
+
+    }
+
+});
+
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape" && !filterPanel.hidden) {
+
+        closeFilterPanel();
+
+        filterButton.focus();
+
+    }
+
+});
+
+
 applyPrice.addEventListener("click", function () {
 
     const min = minPrice.value === ""
@@ -258,7 +367,25 @@ applyPrice.addEventListener("click", function () {
 
     maximumPrice = max;
 
+    if (minimumPrice > 0 || maximumPrice !== Infinity) {
+
+        filterButton.classList.add("applied");
+
+        filterCount.hidden = false;
+
+    } else {
+
+        filterButton.classList.remove("applied");
+
+        filterCount.hidden = true;
+
+    }
+
     sortProductList();
+
+    closeFilterPanel();
+
+    filterButton.focus();
 
 });
 
@@ -273,6 +400,39 @@ resetPrice.addEventListener("click", function () {
 
     maximumPrice = Infinity;
 
+    filterButton.classList.remove("applied");
+
+    filterCount.hidden = true;
+
     sortProductList();
+
+    closeFilterPanel();
+
+    filterButton.focus();
+
+});
+
+
+function searchProducts() {
+
+    searchText = searchInput.value.toLowerCase().trim();
+
+    sortProductList();
+
+}
+
+
+searchInput.addEventListener("input", function () {
+
+    searchProducts();
+
+});
+
+
+searchForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    searchProducts();
 
 });

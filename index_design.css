@@ -21,6 +21,8 @@ html, body {
   background-color: #111C35;
 }
 
+
+
 .header img {
   width: 100px;
   clip-path: circle(35%);
@@ -164,6 +166,8 @@ html, body {
   z-index: 20;
 }
 
+
+
 .navbar a {
   position: relative;
   display: flex;
@@ -239,9 +243,299 @@ html, body {
   text-shadow: 0 0 10px #FFB34770;
   box-shadow: 0 0 20px #FFB34735;
 }
-/* ========================================
-   CATEGORY SECTIONS
-======================================== */
+
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    animation: overlayOpen 0.3s ease;
+}
+
+.popup-overlay[hidden] {
+    display: none;
+}
+
+.popup-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: #111C35;
+    border: 1px solid #304971;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 50px #00000080;
+    animation: popupOpen 0.3s ease-out;
+}
+
+.popup-image-container {
+    flex: 1;
+    min-width: 0;
+    background-color: #F8FAFF;
+    border-radius: 15px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+}
+
+#popup-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+#popup-image:hover {
+    transform: scale(1.08);
+}
+
+.popup-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#popup-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #FFB347;
+    margin: 0;
+    line-height: 1.4;
+}
+
+#popup-description {
+    font-size: 16px;
+    color: #A5B4CF;
+    margin: 0;
+    line-height: 1.7;
+}
+
+#popup-rating {
+    background-color: #FFD166;
+    color: #171717;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 6px;
+    width: fit-content;
+    margin: 0;
+}
+
+.popup-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#popup-oldprice {
+    font-size: 18px;
+    color: #A5B4CF;
+    text-decoration: line-through;
+}
+
+#popup-price {
+    font-size: 28px;
+    font-weight: bold;
+    color: #45E6A0;
+}
+
+#popup-message {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0;
+}
+
+#popup-message.delivery-text {
+    color: #45E6A0;
+}
+
+#popup-message.stock-text {
+    color: #FF7777;
+}
+
+#popup-message.offer-text {
+    color: #60C5FF;
+}
+
+#close-popup {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1E3355;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 26px;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 2;
+    padding: 0;
+}
+
+#close-popup:hover {
+    background-color: #DC2626;
+    transform: rotate(90deg);
+}
+
+.popup-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.popup-buttons button {
+    flex: 1;
+    padding: 14px 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#popup-cart {
+    background-color: #FFB347;
+    color: #080D18;
+}
+
+#popup-cart:hover {
+    background-color: #FF9800;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #FFB34740;
+}
+
+#popup-buy {
+    background-color: #2563EB;
+    color: white;
+}
+
+#popup-buy:hover {
+    background-color: #1D4ED8;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #2563EB50;
+}
+
+@keyframes overlayOpen {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popupOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.85) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes overlayClose {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes popupClose {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.85) translateY(30px);
+    }
+}
+
+.popup-overlay.closing {
+    animation: overlayClose 0.25s ease-in forwards;
+}
+
+.popup-overlay.closing .popup-container {
+    animation: popupClose 0.25s ease-in forwards;
+}
+
+@media (max-width: 768px) {
+
+    .popup-container {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+        padding-top: 50px;
+        gap: 20px;
+        max-height: 90vh;
+    }
+
+    .popup-image-container {
+        width: 100%;
+        max-width: 300px;
+        align-self: center;
+        flex: none;
+    }
+
+    .popup-details {
+        width: 100%;
+        flex: none;
+    }
+
+    #popup-title {
+        font-size: 21px;
+    }
+
+    #popup-description {
+        font-size: 14px;
+    }
+
+    #popup-price {
+        font-size: 23px;
+    }
+
+    #popup-oldprice {
+        font-size: 15px;
+    }
+
+    .popup-buttons {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .popup-overlay,
+    .popup-container,
+    .popup-overlay.closing,
+    .popup-overlay.closing .popup-container {
+        animation-duration: 0.01ms;
+    }
+
+}
 
 .category-sections {
     width: 100%;
@@ -265,10 +559,6 @@ html, body {
     box-shadow: 0 5px 20px #00000030;
 }
 
-
-/* ========================================
-   CATEGORY HEADER
-======================================== */
 
 .category-header {
     display: flex;
@@ -306,9 +596,7 @@ html, body {
 }
 
 
-/* ========================================
-   ARROW BUTTONS
-======================================== */
+
 
 .scroll-buttons {
     display: flex;
@@ -365,9 +653,6 @@ html, body {
 }
 
 
-/* ========================================
-   HORIZONTAL PRODUCT ROW
-======================================== */
 
 .category-sections .product-grid {
     display: flex;
@@ -383,15 +668,12 @@ html, body {
     scroll-padding-inline: 10px;
     overscroll-behavior-inline: contain;
 
-    /* Firefox */
     scrollbar-width: thin;
     scrollbar-color: #3B5278 #101B30;
 }
 
 
-/* ========================================
-   SCROLLBAR DESIGN
-======================================== */
+
 
 .category-sections .product-grid::-webkit-scrollbar {
     height: 6px;
@@ -412,9 +694,6 @@ html, body {
 }
 
 
-/* ========================================
-   PRODUCT CARDS
-======================================== */
 
 .product-card {
     display: flex;
@@ -445,10 +724,6 @@ html, body {
 }
 
 
-/* ========================================
-   PRODUCT IMAGE
-======================================== */
-
 .image-wrapper {
     position: relative;
     width: 100%;
@@ -471,9 +746,7 @@ html, body {
 }
 
 
-/* ========================================
-   OFFER BADGE
-======================================== */
+
 
 .badge-top {
     position: absolute;
@@ -489,9 +762,8 @@ html, body {
 }
 
 
-/* ========================================
-   PRODUCT RATINGS
-======================================== */
+
+
 
 .rating-pill {
     position: absolute;
@@ -508,9 +780,6 @@ html, body {
 }
 
 
-/* ========================================
-   PRODUCT NAME
-======================================== */
 
 .product-title {
     font-size: 14px;
@@ -526,9 +795,6 @@ html, body {
 }
 
 
-/* ========================================
-   PRODUCT DESCRIPTION
-======================================== */
 
 .product-description {
     font-size: 13px;
@@ -543,9 +809,6 @@ html, body {
 }
 
 
-/* ========================================
-   PRODUCT PRICE
-======================================== */
 
 .price-row {
     display: flex;
@@ -578,9 +841,6 @@ html, body {
 }
 
 
-/* ========================================
-   DELIVERY AND OFFER MESSAGES
-======================================== */
 
 .offer-text {
     font-size: 12px;
@@ -604,9 +864,7 @@ html, body {
 }
 
 
-/* ========================================
-   TABLET RESPONSIVE DESIGN
-======================================== */
+
 
 @media (max-width: 1100px) {
 
@@ -632,9 +890,7 @@ html, body {
 }
 
 
-/* ========================================
-   MOBILE RESPONSIVE DESIGN
-======================================== */
+
 
 @media (max-width: 768px) {
 

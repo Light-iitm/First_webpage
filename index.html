@@ -43,7 +43,7 @@
       </div>
     </form>
   </div>
-    </div>  
+    
 
       <nav class="navbar">
         <a href="index.html" class="active">Home</a>
@@ -56,8 +56,65 @@
 
 <main class="category-sections" id="category-sections"></main>
 
+<div class="popup-overlay" id="popup-overlay" hidden>
 
+    <div class="popup-container">
+
+        <button id="close-popup" type="button"
+                >
+            &times;
+        </button>
+
+        <div class="popup-image-container">
+
+            <img id="popup-image" alt="">
+
+        </div>
+
+        <div class="popup-details">
+
+            <h2 id="popup-title"></h2>
+
+            <p id="popup-description"></p>
+
+            <p id="popup-rating"></p>
+
+            <div class="popup-price">
+
+                <span id="popup-oldprice"></span>
+
+                <span id="popup-price"></span>
+
+            </div>
+
+            <p id="popup-message"></p>
+
+            <div class="popup-buttons">
+
+                <button id="popup-cart" type="button">
+                    Add to Cart
+                </button>
+
+                <button id="popup-buy" type="button">
+                    Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+<script src="products.js">
+
+</script>
+
+<script src="/categories/popup.js"></script>
 <script src="index.js">   </script>
+
+
 
 </body>
 </html> 

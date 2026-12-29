@@ -1,4 +1,8 @@
     const categorySections = document.getElementById("category-sections");
+    const searchInput = document.querySelector(".search-input");
+const searchForm = document.querySelector(".search-form");
+
+let searchText = "";
 
 
 
@@ -81,6 +85,19 @@ function createProductCard(product) {
 function displayCategorySections(productList) {
 
     categorySections.innerHTML = "";
+    if (productList.length === 0) {
+
+    categorySections.innerHTML = `
+
+        <p class="no-products">
+            No products found matching your search.
+        </p>
+
+    `;
+
+    return;
+
+}
 
 
     const categories = [
@@ -158,3 +175,34 @@ function displayCategorySections(productList) {
 if (categorySections) {
     displayCategorySections(products);
 }   
+
+
+function searchProducts() {
+
+    searchText = searchInput.value.toLowerCase().trim();
+
+    const filteredProducts = products.filter(product => {
+
+        return product.name.toLowerCase().includes(searchText) ||
+               product.category.toLowerCase().includes(searchText) ||
+               product.description.toLowerCase().includes(searchText);
+
+    });
+
+    displayCategorySections(filteredProducts);
+
+}
+
+searchInput.addEventListener("input", function () {
+
+    searchProducts();
+
+});
+
+searchForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    searchProducts();
+
+});

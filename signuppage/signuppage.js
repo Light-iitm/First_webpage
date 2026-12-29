@@ -3,8 +3,14 @@ function welUser(username, username2) {
     alert("Welcome user: " + username + " " + username2);
     window.location.assign("../signinpage/signinpage.html");
 }
+const title = document.getElementById("Flipazon");
 
+title.addEventListener("click" , (e) => 
+    {
 
+    window.location.assign("../index.html");    
+
+    });
     
 var form = document.getElementById("signupform");
 

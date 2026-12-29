@@ -21,7 +21,6 @@
     padding: 25px;
 }
 
-
 .filter-sidebar {
     width: 250px;
     flex-shrink: 0;
@@ -44,21 +43,29 @@
     padding-left: 20px;
     padding-bottom: 15px;
     border-bottom: 1px solid #304971;
-    
+    position: sticky;
+    top: 0;
+    background-color: #111C35;
+    padding: 15px 0;
+    z-index: 5;
     background-color: #111C35;
 }
 
+.filter-sidebar {
+    scrollbar-width: none;
+    padding-top: 0;
+}
+
+.filter-sidebar::-webkit-scrollbar {
+    display: none;
+}
 
 .category-container {
     display: flex;
-    flex-direction: column ;
+    flex-direction: column;
     gap: 12px;
     margin-top: 20px;
-
-
-
 }
-
 
 .product-section {
     flex: 1;
@@ -75,8 +82,7 @@
     padding: 15px 20px;
     position: sticky;
     top: 75px;
-    z-index: 10 ;
-    
+    z-index: 10;
     border-radius: 12px;
     border: 1px solid #304971;
 }
@@ -86,7 +92,6 @@
     font-size: 24px;
     margin: 0;
 }
-
 
 #sort-products {
     padding: 12px 18px;
@@ -100,10 +105,8 @@
 
 #sort-products:hover {
     border-color: #FFB347;
-    box-shadow: 0px 0 10px  yellowgreen
-    ;
+    box-shadow: 0px 0 10px yellowgreen;
 }
-
 
 .product-container {
     display: grid;
@@ -139,4 +142,99 @@
     border-color: #FFB347;
     font-weight: bold;
     box-shadow: 0 4px 15px #FFB34730;
+}
+
+.price-filter {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #304971;
+}
+
+.price-filter h3 {
+    color: #FFB347;
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.price-inputs input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 8px;
+    background-color: #152442;
+    border: 1px solid #304971;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.price-inputs input::placeholder {
+    color: #A5B4CF;
+}
+
+.price-inputs input:focus {
+    border-color: #FFB347;
+    box-shadow: 0 0 8px #FFB34730;
+}
+
+.price-inputs span {
+    color: #A5B4CF;
+}
+
+.price-inputs input::-webkit-inner-spin-button,
+.price-inputs input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+#apply-price {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #FFB347;
+    color: #080D18;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#apply-price:hover {
+    background-color: #FF9800;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px #FFB34730;
+}
+
+#reset-price {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: transparent;
+    color: #FFB347;
+    border: 1px solid #FFB347;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#reset-price:hover {
+    background-color: #FFB34720;
+    transform: translateY(-2px);
+}
+
+.no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #A5B4CF;
+    font-size: 20px;
+    padding: 50px 10px;
 }

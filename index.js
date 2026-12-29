@@ -394,9 +394,6 @@ const products = [
 const categorySections = document.getElementById("category-sections");
 
 
-// ========================================
-// CREATING INDIVIDUAL PRODUCT CARDS
-// ========================================
 
 function createProductCard(product) {
 
@@ -466,7 +463,7 @@ function createProductCard(product) {
 }
 
 
-//category section
+
 
 function displayCategorySections(productList) {
 
@@ -509,42 +506,7 @@ function displayCategorySections(productList) {
                 </div>
 
 
-                <div class="scroll-buttons">
-
-                    <button
-                        type="button"
-                        class="scroll-btn left-btn"
-                        aria-label="Scroll ${category} left"
-                        aria-controls="product-row-${index}">
-
-                        <svg viewBox="0 0 24 24"
-                             aria-hidden="true">
-
-                            <path d="M15 18L9 12L15 6"></path>
-
-                        </svg>
-
-                    </button>
-
-
-                    <button
-                        type="button"
-                        class="scroll-btn right-btn"
-                        aria-label="Scroll ${category} right"
-                        aria-controls="product-row-${index}">
-
-                        <svg viewBox="0 0 24 24"
-                             aria-hidden="true">
-
-                            <path d="M9 18L15 12L9 6"></path>
-
-                        </svg>
-
-                    </button>
-
-                </div>
-
-            </div>
+         </div>
 
 
             <div class="product-grid"

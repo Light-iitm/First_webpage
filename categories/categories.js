@@ -2,51 +2,86 @@ const productContainer = document.querySelector("#product-container");
 const categoryContainer = document.querySelector("#category-container");
 const selectedcategory = document.querySelector("#selected-category");
 const categories = ["All products", ...new Set(products.map(product => product.category))];
+const sortproducts = document.querySelector("#sort-products");
 
-categories.forEach(category => 
-{
+let currentproducts = products;
+
+const minPrice = document.querySelector("#min-price");
+const maxPrice = document.querySelector("#max-price");
+const applyPrice = document.querySelector("#apply-price");
+const resetPrice = document.querySelector("#reset-price");
+
+let minimumPrice = 0;
+let maximumPrice = Infinity;
+
+
+categories.forEach(category => {
+
     const button = document.createElement("button");
-    button.innerText = category ;
-    button.className = "category-btn" ;
 
-    if ( category === "All products")
-    {
-        button.classList.add("active") ; 
-    
+    button.innerText = category;
+    button.className = "category-btn";
+
+    if (category === "All products") {
+
+        button.classList.add("active");
+
     }
 
-    button.addEventListener("click",() => {
+    button.addEventListener("click", () => {
 
         document.querySelectorAll(".category-btn").forEach(btn => {
 
             btn.classList.remove("active");
 
-        
-    });
+        });
 
         button.classList.add("active");
 
         selectedcategory.innerText = category;
-                filterProducts(category);
 
-      
+        filterProducts(category);
+
     });
-        categoryContainer.appendChild(button);
+
+    categoryContainer.appendChild(button);
+
+});
 
 
-}
-);
+function displayproducts(productlists) {
 
+    productContainer.innerHTML = "";
 
-function displayproducts(productlists){
+    productlists = productlists.filter(product => {
 
-productContainer.innerHTML="";
-productlists.forEach(product => {
+        const price = Number(product.price.replaceAll(",", ""));
 
-    const productcard = document.createElement("div");
-    productcard.className = "product-card";
-    
-      productcard.innerHTML = `
+        return price >= minimumPrice && price <= maximumPrice;
+
+    });
+
+    if (productlists.length === 0) {
+
+        productContainer.innerHTML = `
+
+            <p class="no-products">
+                No products found in this price range.
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+    productlists.forEach(product => {
+
+        const productcard = document.createElement("div");
+
+        productcard.className = "product-card";
+
+        productcard.innerHTML = `
 
             <div class="image-wrapper">
 
@@ -98,11 +133,7 @@ productlists.forEach(product => {
 
         productContainer.appendChild(productcard);
 
-
-
-
-});
-
+    });
 
 }
 
@@ -111,20 +142,137 @@ function filterProducts(category) {
 
     if (category === "All products") {
 
-        displayproducts(products);
+        currentproducts = products;
 
     } else {
 
-        const filteredProducts = products.filter(product =>
+        currentproducts = products.filter(product =>
             product.category === category
         );
 
-        displayproducts(filteredProducts);
-
     }
+
+    sortProductList();
 
 }
 
 
+function sortProductList() {
 
-displayproducts(products);  
+    const sortValue = sortproducts.value;
+
+    const sortedProducts = [...currentproducts];
+
+    if (sortValue === "low-high") {
+
+        sortedProducts.sort((a, b) => {
+
+            const priceA = Number(a.price.replaceAll(",", ""));
+
+            const priceB = Number(b.price.replaceAll(",", ""));
+
+            return priceA - priceB;
+
+        });
+
+    }
+
+    else if (sortValue === "high-low") {
+
+        sortedProducts.sort((a, b) => {
+
+            const priceA = Number(a.price.replaceAll(",", ""));
+
+            const priceB = Number(b.price.replaceAll(",", ""));
+
+            return priceB - priceA;
+
+        });
+
+    }
+
+    else if (sortValue === "rating") {
+
+        sortedProducts.sort((a, b) => {
+
+            const ratingA = parseFloat(a.rating) || 0;
+
+            const ratingB = parseFloat(b.rating) || 0;
+
+            return ratingB - ratingA;
+
+        });
+
+    }
+
+    displayproducts(sortedProducts);
+
+}
+
+
+sortproducts.addEventListener("change", function () {
+
+    sortProductList();
+
+});
+
+
+displayproducts(products);
+
+
+applyPrice.addEventListener("click", function () {
+
+    const min = minPrice.value === ""
+        ? 0
+        : Number(minPrice.value);
+
+    const max = maxPrice.value === ""
+        ? Infinity
+        : Number(maxPrice.value);
+
+    if (minPrice.validity.badInput || maxPrice.validity.badInput) {
+
+        alert("Please enter a valid price!");
+
+        return;
+
+    }
+
+    if (min < 0 || max < 0) {
+
+        alert("Price cannot be negative!");
+
+        return;
+
+    }
+
+    if (min > max) {
+
+        alert("Minimum price cannot exceed maximum price!");
+
+        return;
+
+    }
+
+    minimumPrice = min;
+
+    maximumPrice = max;
+
+    sortProductList();
+
+});
+
+
+resetPrice.addEventListener("click", function () {
+
+    minPrice.value = "";
+
+    maxPrice.value = "";
+
+    minimumPrice = 0;
+
+    maximumPrice = Infinity;
+
+    sortProductList();
+
+});

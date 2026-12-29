@@ -558,12 +558,10 @@ function displayCategorySections(productList) {
         `;
 
 
-        // Selecting the product row inside this section
 
         const productRow = section.querySelector(".product-grid");
 
 
-        // Creating and adding the product cards
 
         categoryProducts.forEach(product => {
 
@@ -574,124 +572,13 @@ function displayCategorySections(productList) {
         });
 
 
-        // Adding the entire section to the homepage
 
-        categorySections.appendChild(section);
-
-
-        // Enabling arrow button functionality
-
-        setupScrollButtons(section);
+        categorySections.appendChild(section);    
 
     });
 
 }
 
-
-// ========================================
-// LEFT AND RIGHT ARROW FUNCTIONALITY
-// ========================================
-
-function setupScrollButtons(section) {
-
-    const productRow = section.querySelector(".product-grid");
-
-    const leftButton = section.querySelector(".left-btn");
-
-    const rightButton = section.querySelector(".right-btn");
-
-
-    // Calculating how far to scroll
-
-    function getScrollAmount() {
-
-        const card = productRow.querySelector(".product-card");
-
-        if (!card) {
-            return 0;
-        }
-
-        const cardWidth = card.getBoundingClientRect().width;
-
-        const gap = parseFloat(
-            getComputedStyle(productRow).columnGap
-        ) || 0;
-
-        const totalCardWidth = cardWidth + gap;
-
-        const visibleCards = Math.max(
-            1,
-            Math.floor(productRow.clientWidth / totalCardWidth)
-        );
-
-        return totalCardWidth * visibleCards;
-
-    }
-
-
-    // Left arrow button
-
-    leftButton.addEventListener("click", function () {
-
-        productRow.scrollBy({
-
-            left: -getScrollAmount()
-
-        });
-
-    });
-
-
-    // Right arrow button
-
-    rightButton.addEventListener("click", function () {
-
-        productRow.scrollBy({
-
-            left: getScrollAmount()
-
-        });
-
-    });
-
-
-    // Enabling and disabling arrow buttons
-
-    function updateButtons() {
-
-        const maximumScroll =
-            productRow.scrollWidth - productRow.clientWidth;
-
-        leftButton.disabled = productRow.scrollLeft <= 1;
-
-        rightButton.disabled =
-            productRow.scrollLeft >= maximumScroll - 1;
-
-    }
-
-
-    // Updating arrows whenever the user scrolls
-
-    productRow.addEventListener("scroll", updateButtons);
-
-
-    // Updating arrows when the row changes size
-
-    const resizeObserver = new ResizeObserver(updateButtons);
-
-    resizeObserver.observe(productRow);
-
-
-    // Initial button state
-
-    updateButtons();
-
-}
-
-
-// ========================================
-// DISPLAYING ALL CATEGORY SECTIONS
-// ========================================
 
 if (categorySections) {
     displayCategorySections(products);

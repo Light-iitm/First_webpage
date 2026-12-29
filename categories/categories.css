@@ -13,3 +13,130 @@
 .navbar a:last-child::after {
     display: block;
 }
+
+.categories-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 25px;
+}
+
+
+.filter-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background-color: #111C35;
+    border: 1px solid #304971;
+    border-radius: 15px;
+    padding: 20px;
+    min-height: 400px;
+    position: sticky;
+    top: 78px;
+    max-height: calc(100vh - 78px);
+    overflow-y: auto;
+    align-self: flex-start;
+}
+
+.category-heading {
+    color: #FFB347;
+    font-size: 20px;
+    margin: 0;
+    padding-left: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #304971;
+    
+    background-color: #111C35;
+}
+
+
+.category-container {
+    display: flex;
+    flex-direction: column ;
+    gap: 12px;
+    margin-top: 20px;
+
+
+
+}
+
+
+.product-section {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background-color: #111C35;
+    padding: 15px 20px;
+    position: sticky;
+    top: 75px;
+    z-index: 10 ;
+    
+    border-radius: 12px;
+    border: 1px solid #304971;
+}
+
+#selected-category {
+    color: #FFB347;
+    font-size: 24px;
+    margin: 0;
+}
+
+
+#sort-products {
+    padding: 12px 18px;
+    background-color: #152442;
+    color: white;
+    border: 1px solid #304971;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#sort-products:hover {
+    border-color: #FFB347;
+    box-shadow: 0px 0 10px  yellowgreen
+    ;
+}
+
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.category-btn {
+    width: 100%;
+    padding: 14px 15px;
+    background-color: #152442;
+    color: #F1F5FF;
+    border: 1px solid #304971;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.category-btn:hover {
+    background-color: #1B3056;
+    border-color: #FFB347;
+    color: #FFB347;
+    transform: translateX(5px);
+}
+
+.category-btn.active {
+    background-color: #FFB347;
+    color: #080D18;
+    border-color: #FFB347;
+    font-weight: bold;
+    box-shadow: 0 4px 15px #FFB34730;
+}

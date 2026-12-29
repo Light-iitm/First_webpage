@@ -17,7 +17,30 @@ const mobileInput = document.getElementById("mobile");
 
 
 
+const eyeButtons = document.querySelectorAll(".eyebutton");
 
+eyeButtons.forEach(function (button) {
+
+    const passwordInput = button.parentElement.querySelector("input");
+    const eyeIcon = button.querySelector("i");
+
+    button.addEventListener("click", function () {
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+            eyeIcon.className = "fa-solid fa-eye-slash";
+            button.setAttribute("aria-label", "Hide password");
+
+        } else {
+
+            passwordInput.type = "password";
+            eyeIcon.className = "fa-solid fa-eye";
+            button.setAttribute("aria-label", "Show password");
+
+        }
+    });
+});                                                                                                         
 
 
 

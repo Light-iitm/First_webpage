@@ -44,3 +44,20 @@ form.addEventListener("submit", (e) => {
 }
 
 }); 
+
+
+const passwordinput = document.getElementById("password")
+const eyebutton = document.getElementById("eyebutton")
+const eyeicon = eyebutton.querySelector("i")
+
+eyebutton.addEventListener("click", function () {
+    if (passwordinput.type === "password") {
+        passwordinput.type = "text";
+        eyeicon.className = "fa-solid fa-eye-slash";
+        eyebutton.setAttribute("aria-label", "Hide password");
+    } else {
+        passwordinput.type = "password";
+        eyeicon.className = "fa-solid fa-eye";
+        eyebutton.setAttribute("aria-label", "Show password");
+    }
+});
